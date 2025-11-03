@@ -1,0 +1,993 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Helvetica; color: #dbdbdf; -webkit-text-stroke: #dbdbdf; background-color: #131313}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Helvetica; color: #dbdbdf; -webkit-text-stroke: #dbdbdf; background-color: #131313; min-height: 17.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-Hant" class="scroll-pt-16 scroll-smooth"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;SAKEMARU日本酒之旅｜三大酒造×品味關西風景限定團&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js" type="module"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js" type="module"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js" type="module"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--bg-primary: #F7F5F0;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--bg-secondary: #FFFFFF;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--text-primary: #212529;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--text-secondary: #5A5A5A;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--accent-primary: #3C6E71;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--accent-secondary: #C89F70;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tailwind.config = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>theme: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>extend: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>fontFamily: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>sans: ['"Noto Sans TC"', 'sans-serif'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>colors: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>'bg-primary': 'var(--bg-primary)',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>'bg-secondary': 'var(--bg-secondary)',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>'text-primary': 'var(--text-primary)',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>'text-secondary': 'var(--text-secondary)',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>'accent-primary': 'var(--accent-primary)',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>'accent-secondary': 'var(--accent-secondary)',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px solid transparent;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>outline: none !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>user-select: none;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.bg-accent-primary {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px -1px rgba(60, 110, 113, 0.2), 0 2px 4px -2px rgba(60, 110, 113, 0.2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-color: var(--accent-primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #FFFFFF !important;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--accent-primary) !important;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.bg-accent-primary:focus,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.bg-accent-primary:active {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--accent-primary) !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #FFFFFF !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 0 4px rgba(60, 110, 113, 0.3);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.non-selected {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: transparent !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-color: #E5E7EB;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: var(--text-secondary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.non-selected:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: var(--accent-primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-image: linear-gradient(to right, #F7F5F0, #F7F7F7);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-color: var(--accent-primary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.non-selected:focus,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.itinerary-tab.non-selected:active {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: none;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: transparent !important;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-color: var(--accent-primary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.highlight-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.highlight-card:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.nav-link-hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: inline-block;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding-bottom: 4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.nav-link-hover::after {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>content: '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 3px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bottom: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>left: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--accent-secondary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: width 0.3s ease-out, left 0.3s ease-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.nav-link-hover:hover::after {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>left: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.poi-link {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: var(--accent-secondary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-decoration: underline;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: 500;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.poi-link:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: var(--accent-primary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-decoration: none;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.carousel-item {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>top: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>left: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>pointer-events: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: opacity 0.7s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.carousel-item.active {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>opacity: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>pointer-events: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.loading-spinner {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 4px solid #f3f3f3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-top: 4px solid var(--accent-primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: spin 1s linear infinite;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes spin {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0% { transform: rotate(0deg); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>100% { transform: rotate(360deg); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* FIX: Mobile Menu Animation CSS (Efficient Toggle) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#mobile-menu-wrapper {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: fixed;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>top: 64px; /* Below the sticky header (h-16) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>left: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>right: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bottom: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--bg-secondary);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 100;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow-y: auto;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateX(100%); /* Start off-screen (right) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: transform 0.3s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#mobile-menu-wrapper.open {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateX(0); /* Slide in */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* FIX: Ensure carousel container has fixed height */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#hero, #carousel-hero {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 50vh; /* Base height for mobile and tablet */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>min-height: 300px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@media (min-width: 768px) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>#hero, #carousel-hero {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>height: 60vh; /* Larger height for desktop */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>min-height: 450px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="font-sans bg-bg-primary text-text-primary"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;header class="sticky top-0 z-50 bg-bg-secondary/90 backdrop-blur-sm shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center h-16"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="flex-shrink-0 flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="text-2xl font-bold text-accent-primary"&gt;SAKEMARU&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="hidden md:flex md:items-center md:space-x-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#highlights-section" class="nav-link-hover text-text-secondary hover:text-accent-primary transition duration-150 ease-in-out"&gt;行程特色&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#itinerary-section" class="nav-link-hover text-text-secondary hover:text-accent-primary transition duration-150 ease-in-out"&gt;詳細行程&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#pricing-section" class="nav-link-hover text-text-secondary hover:text-accent-primary transition duration-150 ease-in-out"&gt;費用說明&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#notes-section" class="nav-link-hover text-text-secondary hover:text-accent-primary transition duration-150 ease-in-out"&gt;注意事項&lt;/a&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#booking-panel" class="ml-4 px-4 py-2 rounded-lg bg-accent-secondary text-black font-semibold shadow-md hover:bg-opacity-80 transition duration-150 ease-in-out"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>立即洽詢</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="md:hidden flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-text-secondary hover:text-accent-primary focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent-primary" aria-expanded="false"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="sr-only"&gt;開啟主選單&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="mobile-menu-wrapper" class="md:hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="mobile-menu" class="pt-2 pb-4 space-y-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#highlights-section" class="mobile-nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-text-secondary hover:bg-gray-50 hover:border-accent-primary hover:text-accent-primary"&gt;行程特色&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#itinerary-section" class="mobile-nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-text-secondary hover:bg-gray-50 hover:border-accent-primary hover:text-accent-primary"&gt;詳細行程&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#pricing-section" class="mobile-nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-text-secondary hover:bg-gray-50 hover:border-accent-primary hover:text-accent-primary"&gt;費用說明&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#notes-section" class="mobile-nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-text-secondary hover:bg-gray-50 hover:border-accent-primary hover:text-accent-primary"&gt;注意事項&lt;/a&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;a href="#booking-panel" class="mobile-nav-link block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium bg-accent-secondary/50 text-black hover:bg-accent-secondary hover:border-accent-primary hover:text-black"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>立即洽詢</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;main&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- 首頁輪播容器 (FIXED HEIGHT) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="hero" class="shadow-inner mt-0 relative"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="carousel-hero" class="relative w-full h-full" data-current-slide="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Image 1: 替換成您的公開 Google Drive 連結 1 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="carousel-item absolute inset-0 active" data-carousel-item="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;img src="https://tw.sakemaru.me/cdn/shop/articles/cover_61150689-5206-4a3e-814f-fc6c63a4d790.jpg?v=1694882379" alt="首頁圖片 1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Image 2: 替換成您的公開 Google Drive 連結 2 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;img src="https://images.unsplash.com/photo-1542477382-7e0e7a187313?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNlYXJjaHwxfHphcGFuZXNlJTIwZmFybWVyJTIwaG91c2V8ZW58MHx8fHwxNzE3NTcwOTUxfDA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=1600" class="w-full h-full object-cover opacity-90" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/C89F70/FFFFFF?text=首頁圖片+2';" alt="首頁圖片 2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Image 3: 替換成您的公開 Google Drive 連結 3 --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;img src="https://images.unsplash.com/photo-1596707328108-72752173f4e1?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNlYXJjaHwxfGluZSUyMGZ1bmF5YSUyMGt5b3RvfGVufDB8fHx8MTcxNzU3MTAxOXww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=1600" class="w-full h-full object-cover opacity-90" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/3C6E71/F7F5F0?text=首頁圖片+3';" alt="首頁圖片 3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Title Overlay --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="absolute inset-0 bg-black/40 flex items-center justify-center z-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center text-white p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-4xl md:text-6xl font-bold tracking-tight drop-shadow-lg"&gt;SAKEMARU日本酒之旅&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="mt-4 text-xl md:text-2xl font-light drop-shadow-md"&gt;三大酒造 × 品味關西風景限定團 (五天四夜)&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Controls --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button class="carousel-control absolute top-1/2 left-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-r-lg hover:bg-black/50 transition duration-300 z-20" onclick="moveCarousel('carousel-hero', -1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&amp;#10094;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button class="carousel-control absolute top-1/2 right-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-l-lg hover:bg-black/50 transition duration-300 z-20" onclick="moveCarousel('carousel-hero', 1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&amp;#10095;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 lg:pb-32 lg:flex lg:space-x-8"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="lg:w-3/4 space-y-12 w-full"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;section id="highlights-section" class="bg-bg-secondary p-6 sm:p-10 rounded-xl shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-accent-primary border-b-4 border-accent-secondary pb-3 mb-8"&gt;行程亮點&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="mt-4 text-lg text-text-secondary leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>這趟五天四夜的限定團深度結合日本清酒文化與關西的秘境風光。最低成團人數僅需 16 人即可成行，讓您在探索三大酒造的同時，也能享受優雅的關西之旅。</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="highlight-card p-5 bg-gray-50 rounded-xl border-t-4 border-accent-primary shadow-sm hover:shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-semibold text-text-primary mb-2 flex items-center"&gt;&lt;span class="text-2xl mr-2 text-accent-secondary"&gt;🍶&lt;/span&gt;【三大酒造深度見學】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-text-secondary text-sm"&gt;參訪&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=山名酒造" target="_blank" class="poi-link"&gt;山名酒造&lt;/a&gt;（體驗搗酒母）、&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=白杉酒造" target="_blank" class="poi-link"&gt;白杉酒造&lt;/a&gt;（戰地洞窟參訪）和&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=池田酒造" target="_blank" class="poi-link"&gt;池田酒造&lt;/a&gt;，了解並品嚐各家獨特釀造工藝。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="highlight-card p-5 bg-gray-50 rounded-xl border-t-4 border-accent-primary shadow-sm hover:shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-semibold text-text-primary mb-2 flex items-center"&gt;&lt;span class="text-2xl mr-2 text-accent-secondary"&gt;🚂&lt;/span&gt;【特色交通體驗】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-text-secondary text-sm"&gt;搭乘神隱少女般的「&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=丹鐵觀光列車青松號" target="_blank" class="poi-link"&gt;丹鐵觀光列車青松號&lt;/a&gt;」，欣賞由良川橋梁跨海美景。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="highlight-card p-5 bg-gray-50 rounded-xl border-t-4 border-accent-primary shadow-sm hover:shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-semibold text-text-primary mb-2 flex items-center"&gt;&lt;span class="text-2xl mr-2 text-accent-secondary"&gt;🐉&lt;/span&gt;【關西秘境奇觀】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-text-secondary text-sm"&gt;探訪&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=達摩勝尾寺" target="_blank" class="poi-link"&gt;達摩勝尾寺&lt;/a&gt;、&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=伊根灣" target="_blank" class="poi-link"&gt;伊根灣舟屋&lt;/a&gt;、以及從&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=傘松公園" target="_blank" class="poi-link"&gt;傘松公園&lt;/a&gt;「胯下觀」欣賞宛如飛龍在天般的&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=天橋立" target="_blank" class="poi-link"&gt;天橋立&lt;/a&gt;。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="highlight-card p-5 bg-gray-50 rounded-xl border-t-4 border-accent-primary shadow-sm hover:shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-semibold text-text-primary mb-2 flex items-center"&gt;&lt;span class="text-2xl mr-2 text-accent-secondary"&gt;🍣&lt;/span&gt;【海味與購物】&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-text-secondary text-sm"&gt;走訪日本海最大規模「&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=舞鶴港海鮮市場" target="_blank" class="poi-link"&gt;舞鶴港海鮮市場&lt;/a&gt;」即買即吃，並安排大阪市區自由活動。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;section id="ai-summary-section" class="bg-bg-secondary p-6 sm:p-10 rounded-xl shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-accent-primary border-b-4 border-accent-secondary pb-3 mb-8"&gt;✨ 行程風格 AI 總結&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div id="ai-summary-output" class="min-h-[100px] p-4 bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center text-text-secondary text-center"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button id="generate-summary-btn" class="bg-accent-primary text-black font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-opacity-90 transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>點擊生成 AI 行程風格摘要</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;section id="itinerary-section" class="bg-bg-secondary p-6 sm:p-10 rounded-xl shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-accent-primary border-b-4 border-accent-secondary pb-3 mb-8"&gt;每日行程&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="md:flex"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div role="tablist" aria-orientation="vertical" class="flex flex-row md:flex-col flex-shrink-0 overflow-x-auto -mb-px md:mb-0 space-x-2 md:space-x-0 md:space-y-3 pb-4 md:pb-0 md:border-r border-gray-200 pr-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button id="tab-day-1" data-target="#panel-day-1" role="tab" aria-selected="true" class="itinerary-tab whitespace-nowrap text-center md:text-left px-4 py-3 rounded-lg font-medium bg-accent-primary text-white shadow-md"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Day 1 | 台北→勝尾寺</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button id="tab-day-2" data-target="#panel-day-2" role="tab" aria-selected="false" class="itinerary-tab non-selected whitespace-nowrap text-center md:text-left px-4 py-3 rounded-lg font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Day 2 | 山名酒造×青松號</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button id="tab-day-3" data-target="#panel-day-3" role="tab" aria-selected="false" class="itinerary-tab non-selected whitespace-nowrap text-center md:text-left px-4 py-3 rounded-lg font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Day 3 | 白杉酒造×天橋立</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button id="tab-day-4" data-target="#panel-day-4" role="tab" aria-selected="false" class="itinerary-tab non-selected whitespace-nowrap text-center md:text-left px-4 py-3 rounded-lg font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Day 4 | 池田酒造×心齋橋</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button id="tab-day-5" data-target="#panel-day-5" role="tab" aria-selected="false" class="itinerary-tab non-selected whitespace-nowrap text-center md:text-left px-4 py-3 rounded-lg font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>Day 5 | 大阪→台北</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-4 md:mt-0 md:pl-6 md:w-full space-y-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="panel-day-1" role="tabpanel" class="itinerary-panel space-y-4 transition-opacity duration-300"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-2xl font-bold text-accent-primary border-b pb-2"&gt;第ㄧ天 台北 → 大阪關西 → 達摩勝尾寺&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div id="carousel-day-1" class="carousel-container relative w-full h-64 rounded-xl shadow-lg overflow-hidden" data-current-slide="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0 active" data-carousel-item="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://ak-d.tripcdn.com/images/1lo5v12000kt8lj43C749_C_1200_800_Q70.jpg?proc=source%2ftrip" alt="勝尾寺達摩"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1596707328108-72752173f4e1?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNlYXJjaGZlYXR1cmVkfDF8fHNlYXJjaHwxfHphcGFuJTIwZGFydW1hJTIwa2F0c3VvJTIwdGVtcGxlfGVufDB8fHx8MTcxNzU3MTEyMnww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+1+勝尾寺+2';" alt="達摩不倒翁"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1587841160492-4f113a8df4e0?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNlYXJjaHwxfHNlYXJjaGZlYXR1cmVkfDN8fHNlYXJjaHwxfHphcGFuJTIwdGVtcGxlJTIwcGFnb2RhfGVufDB8fHx8MTcxNzU3MTEyM3ww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+1+勝尾寺+3';" alt="勝尾寺景觀"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 left-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-r-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-1', -1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10094;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 right-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-l-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-1', 1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10095;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;p class="text-text-primary"&gt;&lt;span class="font-semibold"&gt;行程：&lt;/span&gt; 台北集合於桃園機場，辦理登機手續後，搭乘豪華客機飛往日本大城－〔大阪〕。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-1 ml-4 text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;景點：&lt;/span&gt; 隱藏版秘境～&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=達摩勝尾寺" target="_blank" class="poi-link"&gt;達摩勝尾寺&lt;/a&gt;（位於大阪箕面市，以境內遍佈的「達摩不倒翁」和祈求勝利聞名）。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;餐食：&lt;/span&gt; 早餐：X，午餐：機上美食，晚餐：飯店內享用半會席自助餐。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;特別安排：&lt;/span&gt; 晚餐含 90 分鐘酒水無限暢飲（啤酒、日本酒、紅白酒、威士忌等，需視當天現場提供）。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;住宿：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=丹波篠山和藏格蘭比利歐酒店" target="_blank" class="poi-link"&gt;丹波篠山和藏格蘭比利歐酒店&lt;/a&gt; 或同級。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div class="ai-qa-box border-t pt-4 mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xl font-bold text-accent-primary mb-3"&gt;💬 景點深度問答 (Gemini AI)&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div id="chat-day-1" class="h-56 overflow-y-auto p-3 mb-3 bg-gray-50 rounded-lg border border-gray-200 space-y-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-center text-text-secondary/70 italic"&gt;請輸入問題，AI 將提供基於網路搜尋的即時資訊。&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;input type="text" id="input-day-1" placeholder="例如：勝尾寺的達摩不倒翁有什麼特別的含義？" class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:ring-accent-primary focus:border-accent-primary" onkeydown="if(event.key === 'Enter') sendQuery('day-1')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;button onclick="sendQuery('day-1')" class="bg-accent-primary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-opacity-90 transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>發送</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="panel-day-2" role="tabpanel" class="itinerary-panel space-y-4 transition-opacity duration-300 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-2xl font-bold text-accent-primary border-b pb-2"&gt;第二天 山名酒造（搗酒母體驗）→ 蕎麥麵製作體驗 → 丹鐵觀光列車青松號&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div id="carousel-day-2" class="carousel-container relative w-full h-64 rounded-xl shadow-lg overflow-hidden" data-current-slide="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0 active" data-carousel-item="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1621255318182-3e284a1e9447?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNhZ2Vua2ElMjBicmV3ZXJ5JTIwZGFuYmF8ZW58MHx8fHwxNzE3NTcxNTY5fDA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/C89F70/3C6E71?text=Day+2+山名酒造+1';" alt="山名酒造外觀"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1621643232128-4c4c8f5f137e?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHpvYmElMjBhbmQlMjBza2V0Y2h8ZW58MHx8fHwxNzE3NTcxNjA0fDA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/C89F70/3C6E71?text=Day+2+蕎麥麵體驗+2';" alt="蕎麥麵製作"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1547432070-072832960682?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHJhaWx3YXklMjBvY2VhbiUyMGphcGFufGVufDB8fHx8MTcxNzU3MTM4Mnww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/C89F70/3C6E71?text=Day+2+青松號列車+3';" alt="丹鐵觀光列車青松號"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 left-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-r-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-2', -1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10094;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 right-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-l-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-2', 1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10095;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-1 ml-4 text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;酒造見學：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=山名酒造+奥丹波" target="_blank" class="poi-link"&gt;山名酒造 (奧丹波)&lt;/a&gt; - 成立於江戶享保元年 (1716)，特別安排**搗酒母體驗**及試飲解說。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;活動：&lt;/span&gt; 蕎麥麵製作體驗 (若滿額將改為當地日式風味套餐，餐標 ¥3,500，不退費)。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;交通：&lt;/span&gt; 搭乘神隱少女～&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=丹鐵觀光列車青松號" target="_blank" class="poi-link"&gt;丹鐵觀光列車青松號&lt;/a&gt;。如列車滿席或不可抗力因素無法搭乘，將每位退費 600 日圓。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;餐食：&lt;/span&gt; 早餐：飯店內早餐，午餐：蕎麦と和さび (蕎麥製作體驗＆特色餐)，晚餐：飯店內享用會席料理或百匯自助餐。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;住宿：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=天橋立飯店" target="_blank" class="poi-link"&gt;天橋立飯店&lt;/a&gt; 或 &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=京都宮津美居溫泉度假酒店" target="_blank" class="poi-link"&gt;京都宮津美居溫泉度假酒店&lt;/a&gt; 或同級。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div class="ai-qa-box border-t pt-4 mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xl font-bold text-accent-primary mb-3"&gt;💬 景點深度問答 (Gemini AI)&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div id="chat-day-2" class="h-56 overflow-y-auto p-3 mb-3 bg-gray-50 rounded-lg border border-gray-200 space-y-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-center text-text-secondary/70 italic"&gt;請輸入問題，AI 將提供基於網路搜尋的即時資訊。&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;input type="text" id="input-day-2" placeholder="例如：山名酒造最推薦的清酒品牌是什麼？" class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:ring-accent-primary focus:border-accent-primary" onkeydown="if(event.key === 'Enter') sendQuery('day-2')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;button onclick="sendQuery('day-2')" class="bg-accent-primary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-opacity-90 transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>發送</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="panel-day-3" role="tabpanel" class="itinerary-panel space-y-4 transition-opacity duration-300 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-2xl font-bold text-accent-primary border-b pb-2"&gt;第三天 伊根灣遊覽船 → 白杉酒造（戰地洞窟參訪）→ 天橋立觀光纜車（傘松公園）&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div id="carousel-day-3" class="carousel-container relative w-full h-64 rounded-xl shadow-lg overflow-hidden" data-current-slide="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0 active" data-carousel-item="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1596707328108-72752173f4e1?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfGlzYWJlJTIwZHVtYnxlbnwwfHx8fDE3MTc1NzE1Njl8MA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+3+伊根舟屋+1';" alt="伊根舟屋"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1547432070-072832960682?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfGhpcmFzdWdpJTIwc2FrZSUyMGJyZXdlcnl8ZW58MHx8fHwxNzE3NTcxNjA0fDA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+3+白杉酒造+2';" alt="白杉酒造"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1587841160492-4f113a8df4e0?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfGhhc2hpZGF0ZSUyMGt5b3RvJTIwdGVtcGxlfGVufDB8fHx8MTcxNzU3MTM4Mnww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+3+天橋立+3';" alt="天橋立傘松公園"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 left-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-r-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-3', -1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10094;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 right-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-l-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-3', 1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10095;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-1 ml-4 text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;景點：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=伊根灣遊覽船" target="_blank" class="poi-link"&gt;伊根灣遊覽船&lt;/a&gt; - 欣賞特殊的舟屋構造，海鷗陪伴。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;酒造見學：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=白杉酒造" target="_blank" class="poi-link"&gt;白杉酒造&lt;/a&gt; - 創立於 1777 年，全日本唯一採**全食用米飯**釀造清酒的酒造。特別安排**戰地洞窟參訪**及試飲解說。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;景點：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=天橋立觀光纜車+傘松公園" target="_blank" class="poi-link"&gt;天橋立觀光纜車～傘松公園展望台&lt;/a&gt; - 體驗著名的「胯間展望台」，將天橋立視為一條空中騰雲駕霧的飛龍。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;餐食：&lt;/span&gt; 早餐：飯店內早餐，午餐：天橋立風味餐 (餐標日幣 3000)，晚餐：飯店內享用會席料理或百匯自助餐。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;住宿：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=天橋立飯店" target="_blank" class="poi-link"&gt;天橋立飯店&lt;/a&gt; 或 &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=京都宮津美居溫泉度假酒店" target="_blank" class="poi-link"&gt;京都宮津美居溫泉度假酒店&lt;/a&gt; 或同級。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div class="ai-qa-box border-t pt-4 mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xl font-bold text-accent-primary mb-3"&gt;💬 景點深度問答 (Gemini AI)&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div id="chat-day-3" class="h-56 overflow-y-auto p-3 mb-3 bg-gray-50 rounded-lg border border-gray-200 space-y-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-center text-text-secondary/70 italic"&gt;請輸入問題，AI 將提供基於網路搜尋的即時資訊。&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;input type="text" id="input-day-3" placeholder="例如：白杉酒造的純食用米釀造有什麼特別之處？" class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:ring-accent-primary focus:border-accent-primary" onkeydown="if(event.key === 'Enter') sendQuery('day-3')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;button onclick="sendQuery('day-3')" class="bg-accent-primary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-opacity-90 transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>發送</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="panel-day-4" role="tabpanel" class="itinerary-panel space-y-4 transition-opacity duration-300 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-2xl font-bold text-accent-primary border-b pb-2"&gt;第四天 池田酒造 → 舞鶴港海鮮市場 → 大阪市區（心齋橋自由活動）&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div id="carousel-day-4" class="carousel-container relative w-full h-64 rounded-xl shadow-lg overflow-hidden" data-current-slide="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0 active" data-carousel-item="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1621255318182-3e284a1e9447?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfGlrZWRhJTIwc2FrZSUyMGJyZXdlcnl8ZW58MHx8fHwxNzE3NTcxNTY5fDA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/C89F70/3C6E71?text=Day+4+池田酒造+1';" alt="池田酒造"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1621643232128-4c4c8f5f137e?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfG1haXp1cnUlMjBmaXNoJTIwbWFya2V0fGVufDB8fHx8MTcxNzU3MTYwNHww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/C89F70/3C6E71?text=Day+4+舞鶴海鮮市場+2';" alt="舞鶴港海鮮市場"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1547432070-072832960682?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNlYXJjaHwxfHNpbnNhaWJhc2hpJTIwYmxpZ2h0c3xlbnwwfHx8fDE3MTc1NzEzODJ8MA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/C89F70/3C6E71?text=Day+4+心齋橋+3';" alt="心齋橋夜景"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 left-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-r-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-4', -1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10094;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 right-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-l-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-4', 1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10095;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-1 ml-4 text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;酒造見學：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=池田酒造" target="_blank" class="poi-link"&gt;池田酒造&lt;/a&gt; - 創立於 1879 年，目標是釀造出「一旦喝了便會展開笑顏的酒」。酒造夫妻僅釀造純米等級的日本酒。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;景點：&lt;/span&gt; 日本海最大規模～&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=舞鶴港海鮮市場" target="_blank" class="poi-link"&gt;舞鶴港海鮮市場&lt;/a&gt; - 魚的新鮮度、價格和種類豐富，可體驗即買即吃的新鮮海產。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;行程：&lt;/span&gt; 前往大阪市區，之後可自由前往&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=心齋橋" target="_blank" class="poi-link"&gt;心齋橋&lt;/a&gt;自由活動。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;餐食：&lt;/span&gt; 早餐：飯店內早餐，午餐：海鮮日式御膳 (餐標日幣 3000)，晚餐：自理 (方便於大阪市區逛街)。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;住宿：&lt;/span&gt; &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=Holiday+Inn+Express+御堂筋" target="_blank" class="poi-link"&gt;Holiday Inn Express 御堂筋&lt;/a&gt; 或 &lt;a href="https://www.google.com/maps/search/?api=1&amp;query=MOXY+大阪新梅田" target="_blank" class="poi-link"&gt;MOXY 大阪新梅田&lt;/a&gt;/大阪 或 萬豪集團系列飯店 或同級 (★安排四星級飯店★)。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div class="ai-qa-box border-t pt-4 mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xl font-bold text-accent-primary mb-3"&gt;💬 景點深度問答 (Gemini AI)&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div id="chat-day-4" class="h-56 overflow-y-auto p-3 mb-3 bg-gray-50 rounded-lg border border-gray-200 space-y-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-center text-text-secondary/70 italic"&gt;請輸入問題，AI 將提供基於網路搜尋的即時資訊。&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;input type="text" id="input-day-4" placeholder="例如：心齋橋有推薦的清酒吧或居酒屋嗎？" class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:ring-accent-primary focus:border-accent-primary" onkeydown="if(event.key === 'Enter') sendQuery('day-4')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;button onclick="sendQuery('day-4')" class="bg-accent-primary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-opacity-90 transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>發送</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="panel-day-5" role="tabpanel" class="itinerary-panel space-y-4 transition-opacity duration-300 hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h3 class="text-2xl font-bold text-accent-primary border-b pb-2"&gt;第五天 飯店 → 大阪關西海上空港 → 台北&lt;/h3&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div id="carousel-day-5" class="carousel-container relative w-full h-64 rounded-xl shadow-lg overflow-hidden" data-current-slide="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0 active" data-carousel-item="1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1621255318182-3e284a1e9447?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHNlYXJjaHwxfGthbnNhaSUyMGFpcnBvcnR8ZW58MHx8fHwxNzE3NTcxNTY5fDA&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+5+關西機場+1';" alt="關西機場"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1621643232128-4c4c8f5f137e?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfHJpbmt1JTIwb3V0bGV0fGVufDB8fHx8MTcxNzU3MTYwNHww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+5+自由活動+2';" alt="關西機場周邊景點"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="carousel-item absolute inset-0" data-carousel-item="3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;img src="https://images.unsplash.com/photo-1547432070-072832960682?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wzOTcwOTJ8MHwxfGphcGFuJTIwYWlycG9ydCUyMGdyb3VuZCUyMGF0JTIwdGhlJTIwc2hvcHBpbmclMjBhcmVhJTIwZm9yJTIwc291dmVuaXJzfGVufDB8fHx8MTcxNzU3MTM4Mnww&amp;ixlib=rb-4.0.3&amp;q=80&amp;w=800" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/3C6E71/F7F5F0?text=Day+5+登機+3';" alt="登機準備"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 left-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-r-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-5', -1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10094;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;button class="carousel-control absolute top-1/2 right-0 transform -translate-y-1/2 p-3 bg-black/20 text-white rounded-l-lg hover:bg-black/50 transition duration-300" onclick="moveCarousel('carousel-day-5', 1)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&amp;#10095;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-1 ml-4 text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;行程：&lt;/span&gt; 早餐後，把握最後時光自由活動。由導遊帶領搭乘專車前往大阪機場，結束此趟旅行。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-semibold text-accent-primary"&gt;餐食：&lt;/span&gt; 早餐：飯店內早餐，午餐：機上美食，晚餐：X。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div class="ai-qa-box border-t pt-4 mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="text-xl font-bold text-accent-primary mb-3"&gt;💬 景點深度問答 (Gemini AI)&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div id="chat-day-5" class="h-56 overflow-y-auto p-3 mb-3 bg-gray-50 rounded-lg border border-gray-200 space-y-3 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-center text-text-secondary/70 italic"&gt;請輸入問題，AI 將提供基於網路搜尋的即時資訊。&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;div class="flex"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;input type="text" id="input-day-5" placeholder="例如：關西機場免稅店有賣清酒嗎？" class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:ring-accent-primary focus:border-accent-primary" onkeydown="if(event.key === 'Enter') sendQuery('day-5')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;button onclick="sendQuery('day-5')" class="bg-accent-primary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-opacity-90 transition-all duration-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                            </span>發送</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;section id="pricing-section" class="bg-bg-secondary p-6 sm:p-10 rounded-xl shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-accent-primary border-b-4 border-accent-secondary pb-3 mb-8"&gt;費用說明與航班資訊&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl font-semibold text-text-primary mb-4 flex items-center"&gt;&lt;span class="mr-2 text-accent-secondary"&gt;✈️&lt;/span&gt; 參考航班資訊 (暫定)&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="overflow-x-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;tr class="bg-gray-100 text-left text-sm font-semibold text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;th class="py-3 px-4 border-b"&gt;類別&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;th class="py-3 px-4 border-b"&gt;航空公司&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;th class="py-3 px-4 border-b"&gt;航班編號&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;th class="py-3 px-4 border-b"&gt;起訖地&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;th class="py-3 px-4 border-b"&gt;起飛時間&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;th class="py-3 px-4 border-b"&gt;抵達時間&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;tbody class="text-text-primary text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;tr class="hover:bg-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4 border-b font-medium"&gt;去程&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4 border-b"&gt;泰越捷航空&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4 border-b"&gt;VZ566&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4 border-b"&gt;台北/大阪關西&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4 border-b"&gt;07:50&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4 border-b"&gt;11:25&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;tr class="hover:bg-gray-50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4"&gt;回程&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4"&gt;泰越捷航空&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4"&gt;VZ567&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4"&gt;大阪關西/台北&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4"&gt;12:25&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;td class="py-3 px-4"&gt;14:25&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/tbody&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="mt-4 text-xs text-text-secondary italic"&gt;備註：實際航班以團體確認的航班編號與飛行時間為準。全程使用『團體經濟艙』機票，不可延回或全程脫隊。機上座位統一由航空公司安排。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="lg:col-span-1 border-r pr-6 border-gray-200"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-2xl font-semibold text-text-primary mb-4 flex items-center"&gt;&lt;span class="mr-2 text-accent-secondary"&gt;💰&lt;/span&gt; 報價&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="text-3xl font-bold text-accent-primary"&gt;NT$ 48,000 / 人&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-red-500 mt-2"&gt;刷卡需加 2% 費用。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-text-secondary mt-1"&gt;此為每人現金價，雙人一室。&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="lg:col-span-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-2xl font-semibold text-text-primary mb-4 flex items-center"&gt;&lt;span class="mr-2 text-accent-secondary"&gt;✅&lt;/span&gt; 費用包含與不含&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;p class="font-medium text-lg text-green-700 mb-2"&gt;包含項目：&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;ul class="space-y-1 text-sm text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;li class="flex items-start"&gt;&lt;span class="mr-2 text-green-500"&gt;&amp;#10003;&lt;/span&gt; 台北/大阪來回機票。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;li class="flex items-start"&gt;&lt;span class="mr-2 text-green-500"&gt;&amp;#10003;&lt;/span&gt; 行程上所有餐食、住宿、車資。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;p class="font-medium text-lg text-red-700 mb-2"&gt;不含項目：&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;ul class="space-y-1 text-sm text-text-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;li class="flex items-start"&gt;&lt;span class="mr-2 text-red-500"&gt;&amp;#10007;&lt;/span&gt; 領隊、導遊、司機小費 **NT$ 1,500**。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;li class="flex items-start"&gt;&lt;span class="mr-2 text-red-500"&gt;&amp;#10007;&lt;/span&gt; 單人房加價 **NT$ 10,000**（住宿為二人一室，單人房需另加價）。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                        </span>&lt;li class="flex items-start"&gt;&lt;span class="mr-2 text-red-500"&gt;&amp;#10007;&lt;/span&gt; 個人消費及餐食。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;section id="notes-section" class="bg-bg-secondary p-6 sm:p-10 rounded-xl shadow-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-accent-primary border-b-4 border-accent-secondary pb-3 mb-8"&gt;重要旅遊須知與法規提醒&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-red-500 mb-4 font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>**請注意：點擊下方標題展開詳細資訊，以避免影響您的旅遊權益。**</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div id="accordion-notes" class="space-y-3 w-full"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="accordion-item border border-gray-200 rounded-lg overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button class="accordion-toggle w-full flex justify-between items-center p-4 bg-gray-50 font-semibold text-text-primary hover:bg-gray-100 transition duration-150 ease-in-out text-left" data-target="#note-1" aria-expanded="false"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span&gt;1. 住宿安排與電壓提醒&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="arrow text-xl transform transition duration-300"&gt;+&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="note-1" class="accordion-content p-4 text-sm text-text-secondary hidden" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-2 ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;日本地區飯店 (包含溫泉飯店) 皆為兩小床或和式鋪床的雙人房型。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;若三人參團，飯店會安排（二小床＋一行軍床 或 三人鋪床），實際房型以入住當天飯店安排為主。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;日本市區飯店房間坪數較小，若有三人一室的狀況下，建議第三人補單房差，需求指定單人房。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;部分飯店可需求一大床房型，但需求無法保證，實際房型以入住當天飯店安排為主。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold text-accent-primary"&gt;日本電壓：&lt;/span&gt; 100 伏特。若自行攜帶電器用品，請注意電壓是否符合當地使用。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="accordion-item border border-gray-200 rounded-lg overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button class="accordion-toggle w-full flex justify-between items-center p-4 bg-gray-50 font-semibold text-text-primary hover:bg-gray-100 transition duration-150 ease-in-out text-left" data-target="#note-2" aria-expanded="false"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span&gt;2. 特殊餐食與素食須知&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="arrow text-xl transform transition duration-300"&gt;+&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="note-2" class="accordion-content p-4 text-sm text-text-secondary hidden" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-2 ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;如有特殊餐食者 (例不食牛肉/生食者)，請於出發前至少 &lt;span class="font-bold text-accent-primary"&gt;5 天 (不含假日)&lt;/span&gt; 告知承辦人員。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold"&gt;素食者須知：&lt;/span&gt; 台灣素食貴賓多不食用蔥、薑、蒜、辣椒、奶蛋，以及柴魚或肉汁高湯所熬煮的餐飲，為尊重習慣，餐廳多以各式蔬菜、豆腐等食材搭配漬物料理的定食或鍋物提供，無法如同在台灣般豐富且多變化，故建議貴賓如有需要可事先準備泡麵等素食品，以備不時之需。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="accordion-item border border-gray-200 rounded-lg overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button class="accordion-toggle w-full flex justify-between items-center p-4 bg-gray-50 font-semibold text-text-primary hover:bg-gray-100 transition duration-150 ease-in-out text-left" data-target="#note-3" aria-expanded="false"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span&gt;3. 日本巴士交通新制 (2024/04/01)&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="arrow text-xl transform transition duration-300"&gt;+&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="note-3" class="accordion-content p-4 text-sm text-text-secondary hidden" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-2 ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;根據日本國土交通省於 &lt;span class="font-bold text-red-600"&gt;令和 6 年 (2024 年 4 月 1 日)&lt;/span&gt; 發布的最新規定，巴士每日行駛時間**不得超過 10 小時**。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;若行程出現超時情況，部分交通路段會改採大眾交通工具 (如電車、地鐵、接駁車或計程車等)，以確保團體行程順利進行。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="accordion-item border border-gray-200 rounded-lg overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;button class="accordion-toggle w-full flex justify-between items-center p-4 bg-gray-50 font-semibold text-text-primary hover:bg-gray-100 transition duration-150 ease-in-out text-left" data-target="#note-4" aria-expanded="false"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span&gt;4. 檢疫、菸酒及電子菸海關規定&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;span class="arrow text-xl transform transition duration-300"&gt;+&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="note-4" class="accordion-content p-4 text-sm text-text-secondary hidden" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;ul class="list-disc list-inside space-y-2 ml-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold text-accent-primary"&gt;登機手續：&lt;/span&gt; 請於班機起飛前 2.5 小時抵達機場。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold text-red-600"&gt;電子菸/加熱菸：&lt;/span&gt; 為我國禁止輸入品項，請勿攜帶。違規產品入境最高可處新臺幣 500 萬元罰鍰。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold"&gt;菸酒規定：&lt;/span&gt; (酒類需年滿 18 歲、菸品需年滿 20 歲)。免稅數量：酒類 1.5 公升，捲菸 200 支或雪茄 25 支或菸絲 1 磅。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold text-red-600"&gt;動植物及其產品：&lt;/span&gt; 請勿攜帶動植物及其產品 (包含肉乾、香腸、含肉泡麵等已煮熟、乾燥、加工、真空包裝處理之產品)。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;li&gt;&lt;span class="font-bold text-red-600"&gt;防範豬瘟：&lt;/span&gt; 私自挾帶豬肉製品初犯罰 20 萬，累犯罰 100 萬，請旅客不要以身試法。&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="booking-panel" class="lg:w-1/4 mt-10 lg:mt-0 w-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="lg:sticky lg:top-20 bg-bg-secondary p-6 rounded-xl shadow-2xl border-t-8 border-accent-secondary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-text-primary mb-2"&gt;限定團 洽詢&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-text-secondary mb-4"&gt;SAKEMARU 日本酒之旅 (VZ566/567)&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-baseline justify-between border-t pt-4 mt-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-lg font-medium text-text-primary"&gt;每人價格 (現金價)&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="text-3xl font-bold text-red-600"&gt;NT$ 48,000&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 border-t pt-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm font-semibold text-text-primary mb-2"&gt;出發資訊：&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-text-secondary"&gt;行程天數：五天四夜&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-text-secondary"&gt;最低成團：16 人&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="w-full block text-center mt-6 px-4 py-3 rounded-lg bg-accent-primary text-white font-semibold text-lg shadow-lg hover:bg-opacity-90 transition duration-150 ease-in-out"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>立即聯繫專人洽詢</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 text-center text-xs text-text-secondary/70"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>或致電客服專線：(02) XXXX-XXXX</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-gray-800 text-white p-6 mt-10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto text-center text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&amp;copy; 2025 SAKEMARU 日本酒之旅 | 版權所有。旅遊業務由 XXXXX 旅行社承辦。</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const apiKey = "";<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const CAROUSEL_INTERVAL = 4000;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initMobileMenu();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initTabSwitching();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initAccordions();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initAllCarousels();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initAiSummary();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Core UI Functions (Optimized) ---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initMobileMenu() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const button = document.getElementById('mobile-menu-button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const menuWrapper = document.getElementById('mobile-menu-wrapper');<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const mobileLinks = document.querySelectorAll('.mobile-nav-link');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>function toggleMenu(forceClose = false) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const isExpanded = button.getAttribute('aria-expanded') === 'true';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const newState = forceClose ? false : !isExpanded;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>button.setAttribute('aria-expanded', newState);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (newState) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>menuWrapper.classList.add('open');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.body.style.overflow = 'hidden';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>menuWrapper.classList.remove('open');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.body.style.overflow = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (button &amp;&amp; menuWrapper) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>button.addEventListener('click', () =&gt; toggleMenu());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Mobile links auto-scroll and auto-close the menu</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>mobileLinks.forEach(link =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>link.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const targetId = link.getAttribute('href');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const targetElement = document.querySelector(targetId);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (targetElement) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Smooth scroll to the target element</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>window.scrollTo({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>top: targetElement.offsetTop - 64,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>behavior: 'smooth'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Auto-close menu after click (FIX)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>setTimeout(() =&gt; toggleMenu(true), 200);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initAccordions() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.accordion-toggle').forEach(button =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>button.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const targetId = button.getAttribute('data-target');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const content = document.querySelector(targetId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const arrow = button.querySelector('.arrow');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const isExpanded = button.getAttribute('aria-expanded') === 'true';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.accordion-toggle[aria-expanded="true"]').forEach(otherButton =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>if (otherButton !== button) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>const otherContent = document.querySelector(otherButton.getAttribute('data-target'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>const otherArrow = otherButton.querySelector('.arrow');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>otherContent.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>otherButton.setAttribute('aria-expanded', 'false');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>otherArrow.style.transform = 'rotate(0deg)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (isExpanded) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>content.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>button.setAttribute('aria-expanded', 'false');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>arrow.style.transform = 'rotate(0deg)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>content.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>button.setAttribute('aria-expanded', 'true');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>arrow.style.transform = 'rotate(45deg)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initTabSwitching() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tabs = document.querySelectorAll('.itinerary-tab');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const panels = document.querySelectorAll('.itinerary-panel');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>function handleTabClick(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const clickedTab = event.currentTarget;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const targetPanelId = clickedTab.getAttribute('data-target');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tabs.forEach(tab =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>tab.classList.remove('bg-accent-primary', 'text-white');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>tab.classList.add('non-selected', 'text-text-secondary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>tab.setAttribute('aria-selected', 'false');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>panels.forEach(panel =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>panel.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clickedTab.classList.add('bg-accent-primary', 'text-white');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clickedTab.classList.remove('non-selected', 'text-text-secondary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clickedTab.setAttribute('aria-selected', 'true');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const targetPanel = document.querySelector(targetPanelId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (targetPanel) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>targetPanel.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tabs.forEach(tab =&gt; tab.addEventListener('click', handleTabClick));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Carousel Logic (Optimized) ---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function moveCarousel(carouselId, direction) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const carousel = document.getElementById(carouselId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!carousel) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const items = carousel.querySelectorAll('.carousel-item');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const totalItems = items.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let currentSlide = parseInt(carousel.getAttribute('data-current-slide') || 1);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let newSlide = currentSlide + direction;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (newSlide &gt; totalItems) newSlide = 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>else if (newSlide &lt; 1) newSlide = totalItems;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>items.forEach(item =&gt; item.classList.remove('active'));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const newActiveItem = carousel.querySelector(`[data-carousel-item="${newSlide}"]`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (newActiveItem) newActiveItem.classList.add('active');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>carousel.setAttribute('data-current-slide', newSlide);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (direction !== 0 &amp;&amp; carousel.timer) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>clearInterval(carousel.timer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>carousel.timer = setInterval(() =&gt; moveCarousel(carouselId, 1), CAROUSEL_INTERVAL);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initCarousel(carouselId) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const carousel = document.getElementById(carouselId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!carousel) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (carousel.timer) clearInterval(carousel.timer);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const firstItem = carousel.querySelector('[data-carousel-item="1"]');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (firstItem) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>carousel.querySelectorAll('.carousel-item').forEach(item =&gt; item.classList.remove('active'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>firstItem.classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>carousel.setAttribute('data-current-slide', 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>carousel.timer = setInterval(() =&gt; moveCarousel(carouselId, 1), CAROUSEL_INTERVAL);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initAllCarousels() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>initCarousel('carousel-hero');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for (let i = 1; i &lt;= 5; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>initCarousel(`carousel-day-${i}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- AI API Logic (Optimized) ---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function initAiSummary() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('generate-summary-btn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (btn) btn.addEventListener('click', generateSummary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>async function fetchGemini(userQuery, isGrounded, systemPrompt) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tools = isGrounded ? [{ "google_search": {} }] : undefined;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const payload = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>contents: [{ parts: [{ text: userQuery }] }],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tools: tools,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>systemInstruction: { parts: [{ text: systemPrompt }] },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let response;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; 3; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>response = await fetch(API_URL, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>method: 'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>headers: { 'Content-Type': 'application/json' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>body: JSON.stringify(payload)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (response.ok) break;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} catch (e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>await new Promise(resolve =&gt; setTimeout(resolve, Math.pow(2, i) * 1000));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!response || !response.ok) throw new Error("API call failed after retries.");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const result = await response.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return result.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，無法生成內容。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>async function generateSummary() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('generate-summary-btn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const outputDiv = document.getElementById('ai-summary-output');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>outputDiv.innerHTML = `&lt;div class="loading-spinner"&gt;&lt;/div&gt;&lt;p class="mt-2 text-text-secondary"&gt;AI 正在分析行程風格，請稍候...&lt;/p&gt;`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const systemPrompt = "你是一位專業的旅遊行程規劃分析師。請根據提供的行程資訊，用 100 字以內的中文 (繁體) 總結這趟旅行的主題、風格與核心賣點。請用引人入勝的語氣，直接提供總結段落，不需使用標題。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const userQuery = `請總結以下行程的風格和亮點：行程名稱: SAKEMARU日本酒之旅｜三大酒造×品味關西風景限定團 (五天四夜)。主題亮點：參訪三大酒造、搗酒母、品味關西風景（勝尾寺、青松號、伊根灣、天橋立）。`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const text = await fetchGemini(userQuery, false, systemPrompt);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>outputDiv.innerHTML = `&lt;p class="text-lg text-text-primary leading-relaxed"&gt;${text}&lt;/p&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>outputDiv.innerHTML = `&lt;p class="text-red-600"&gt;AI 摘要生成失敗：網路錯誤或 API 限制。&lt;/p&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} finally {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.innerHTML = "重新生成 AI 摘要";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>async function sendQuery(dayId) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const inputElement = document.getElementById(`input-${dayId}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const chatArea = document.getElementById(`chat-${dayId}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const query = inputElement.value.trim();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!query) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const userMessageHTML = `&lt;div class="flex justify-end"&gt;&lt;div class="bg-[#E6F3F4] rounded-[12px_12px_2px_12px] p-2 max-w-[80%]"&gt;${query}&lt;/div&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>chatArea.innerHTML += userMessageHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>inputElement.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>chatArea.scrollTop = chatArea.scrollHeight;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const loadingIndicatorHTML = `&lt;div class="flex justify-start"&gt;&lt;div id="loading-${dayId}" class="bg-[#FEEEDC] rounded-[12px_12px_12px_2px] p-2 flex items-center"&gt;&lt;div class="loading-spinner mr-2"&gt;&lt;/div&gt;AI 正在查詢...&lt;/div&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>chatArea.innerHTML += loadingIndicatorHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>chatArea.scrollTop = chatArea.scrollHeight;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const systemPrompt = "你是一位親切、專業的日本旅遊顧問。請使用繁體中文，針對使用者提出的問題提供簡潔、準確的回答。如果問題需要最新的資訊，請使用 Google Search Grounding。回答中請避免使用 markdown 標題。";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const text = await fetchGemini(query, true, systemPrompt);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const loadingElement = document.getElementById(`loading-${dayId}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (loadingElement) loadingElement.parentNode.remove();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const aiMessageHTML = `&lt;div class="flex justify-start"&gt;&lt;div class="bg-[#FEEEDC] rounded-[12px_12px_12px_2px] p-2 max-w-[80%]"&gt;${text}&lt;/div&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>chatArea.innerHTML += aiMessageHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const loadingElement = document.getElementById(`loading-${dayId}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (loadingElement) loadingElement.parentNode.remove();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const errorMessageHTML = `&lt;div class="flex justify-start"&gt;&lt;div class="bg-[#FEEEDC] rounded-[12px_12px_12px_2px] p-2 max-w-[80%] text-red-500"&gt;連線失敗：請檢查網路或稍後重試。&lt;/div&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>chatArea.innerHTML += errorMessageHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} finally {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>chatArea.scrollTop = chatArea.scrollHeight;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
